@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Amdavad Physiotherapy &amp; Rehabilitation</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Montserrat:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#002113",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary-container": "#00714d",
+                        "primary-fixed-dim": "#93ccff",
+                        "surface-container-highest": "#d5e3fc",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary-fixed": "#dbe4ea",
+                        "surface-tint": "#006398",
+                        "on-surface-variant": "#3f4850",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001d31",
+                        "outline": "#707881",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#6d767b",
+                        "on-background": "#0d1c2e",
+                        "tertiary-fixed-dim": "#bfc8ce",
+                        "surface-dim": "#ccdbf3",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "outline-variant": "#bfc7d2",
+                        "inverse-primary": "#93ccff",
+                        "on-primary-container": "#fdfcff",
+                        "surface": "#f8f9ff",
+                        "secondary-fixed": "#6ffbbe",
+                        "inverse-surface": "#233144",
+                        "on-primary-fixed-variant": "#004b73",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-surface": "#0d1c2e",
+                        "on-tertiary-fixed-variant": "#3f484d",
+                        "on-tertiary-container": "#fbfdff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#141d21",
+                        "primary-container": "#007bb9",
+                        "secondary-container": "#6cf8bb",
+                        "surface-container-low": "#eff4ff",
+                        "background": "#f8f9ff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-variant": "#d5e3fc",
+                        "primary-fixed": "#cce5ff",
+                        "surface-container": "#e6eeff",
+                        "secondary": "#006c49",
+                        "tertiary": "#545d62",
+                        "primary": "#006194"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap-mobile": "64px",
+                        "section-gap-desktop": "120px",
+                        "container-max": "1200px",
+                        "unit": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Montserrat"],
+                        "display-lg-mobile": ["Montserrat"],
+                        "caption": ["Inter"],
+                        "display-lg": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Montserrat"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["30px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Styles for Interactions & Animations */
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Card Elevation & Shadows (Tonal Layering) */
+        .service-card {
+            background-color: theme('colors.surface-container-lowest');
+            border: 1px solid color-mix(in srgb, theme('colors.primary') 10%, transparent);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+        
+        .service-card:hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            border-bottom: 2px solid theme('colors.primary');
+            transform: translateY(-4px);
+        }
+
+        /* Reveal on Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.2, 0, 0, 1), transform 0.8s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        
+        /* Smooth Scroll Easing */
+        html { scroll-behavior: smooth; }
+        
+        @keyframes pulse-gentle {
+          0%, 100% { transform: scale(1); box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+          50% { transform: scale(1.05); box-shadow: 0 10px 15px -3px rgba(2, 132, 199, 0.3); }
+        }
+        .animate-pulse-gentle {
+          animation: pulse-gentle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col pt-20">
+<!-- TopNavBar Component -->
+<nav class="bg-surface/90 dark:bg-on-background/90 backdrop-blur-md fixed top-0 w-full z-50 border-b border-primary/10 dark:border-white/5 shadow-sm">
+<div class="flex justify-between items-center h-20 px-gutter max-w-container-max mx-auto">
+<!-- Brand -->
+<a class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed-dim font-bold tracking-tight cursor-pointer active:scale-95 transition-transform linear-out-slow-in" href="#">
+                Amdavad Physio
+            </a>
+<!-- Desktop Navigation -->
+<div class="hidden md:flex items-center gap-8 font-body-md text-label-md">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors cursor-pointer active:scale-95 hover:opacity-80 transition-all duration-300" href="#services">Services</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors cursor-pointer active:scale-95 hover:opacity-80 transition-all duration-300" href="#about">About</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors cursor-pointer active:scale-95 hover:opacity-80 transition-all duration-300" href="#team">Team</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors cursor-pointer active:scale-95 hover:opacity-80 transition-all duration-300" href="#testimonials">Testimonials</a><a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors cursor-pointer active:scale-95 hover:opacity-80 transition-all duration-300" href="#faq">FAQ</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors cursor-pointer active:scale-95 hover:opacity-80 transition-all duration-300" href="#contact">Contact</a>
+</div>
+<!-- Primary Action -->
+<button class="hidden md:flex items-center justify-center bg-primary text-on-primary font-body-md text-label-md px-6 py-3 rounded-DEFAULT min-h-[48px] hover:bg-primary-fixed-variant transition-colors shadow-sm cursor-pointer active:scale-95">
+                Book Appointment
+            </button>
+<!-- Mobile Menu Icon (Visual Only for Layout matching) -->
+<div class="md:hidden flex items-center text-primary cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-[32px]">menu</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="px-gutter max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop grid grid-cols-1 md:grid-cols-12 gap-8 items-center reveal active">
+<div class="md:col-span-6 flex flex-col gap-6 items-start">
+<div class="bg-tertiary-fixed text-primary px-4 py-2 rounded-full font-body-md text-caption inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+                    Top-Rated Care in Ahmedabad
+                </div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface">
+                    Expert Physiotherapy for Holistic Recovery
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[480px]">
+                    Experience clinical precision combined with compassionate care. We guide you from pain relief to full mobility, tailored to your unique lifestyle.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 mt-4 w-full sm:w-auto">
+<button class="bg-primary text-on-primary font-body-md text-label-md px-8 py-3 rounded-DEFAULT min-h-[48px] hover:bg-primary-fixed-variant transition-colors shadow-sm flex items-center justify-center gap-2 w-full sm:w-auto">
+                        Book Appointment
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<button class="border border-primary text-primary font-body-md text-label-md px-8 py-3 rounded-DEFAULT min-h-[48px] hover:bg-primary/5 transition-colors flex items-center justify-center w-full sm:w-auto">
+                        View Services
+                    </button>
+</div>
+</div>
+<div class="md:col-span-6 relative w-full h-[400px] md:h-[440px] rounded-xl overflow-hidden shadow-sm reveal reveal-delay-1 active">
+<!-- Using a placeholder pattern as per strict instructions to not use data URIs and require placeholder src -->
+<div class="absolute inset-0 bg-surface-variant"></div>
+<img alt="Modern clinic interior" class="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-90" data-alt="A bright, modern physiotherapy clinic room bathed in soft, natural morning light. The setting is clean and minimalist, featuring state-of-the-art rehabilitation equipment subtly placed in the background. The color palette relies heavily on crisp whites, soft light blues representing the primary brand color, and gentle greens representing the secondary brand color, creating a calming, clinical, yet welcoming atmosphere. The composition is spacious, emphasizing a sense of relief and professional medical expertise, without showing specific patients' faces directly." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGTE25TUhBxIeZ-P6AL38PbP5uWVjqgh3oeoaqOB3Na4HzkDIAD8mU0CBIH-uMslzUBMpY8ssMIl6uV0WDWJd1C8JDm3GYPKGbeCgDRF22UWDHKjt8ovRJQtAbUYBMVrdBsMYk8aOdUBBl4vPNox7AImMqUzP9WTfg8l07mv1qSskGOFQ6bfGEVi8EufhE9JKUBFRu-doGxC7cRTE0XFETKqJdHvKLKfQCHtwsEdeaOjMmFJPKUrdP"/>
+</div>
+</section>
+<!-- Services Section (Bento Grid Style) -->
+<section class="px-gutter max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop bg-surface-container-low rounded-xl mb-12" id="services">
+<div class="text-center mb-12 flex flex-col items-center gap-4 reveal active">
+<h2 class="font-headline-md text-headline-md text-on-surface">Our Core Services</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[600px]">
+                    Comprehensive rehabilitation programs designed utilizing evidence-based practices to restore your function and alleviate pain.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Service 1 -->
+<div class="service-card rounded-lg p-6 flex flex-col gap-4 reveal active hover:scale-105 transition-transform duration-300">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">physical_therapy</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pain Management</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Targeted therapies to diagnose and treat chronic and acute pain, improving your daily quality of life without relying solely on medication.
+                    </p><ul class="mt-4 space-y-2 font-body-md text-label-md text-on-surface-variant/70 list-none"><li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>Dry Needling &amp; Cupping</li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>Manual Therapy</li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>TENS &amp; Ultrasound</li></ul>
+<a class="mt-auto text-primary font-body-md text-label-md inline-flex items-center gap-1 hover:underline decoration-primary underline-offset-4" href="#">
+                        Learn more <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<button class="animate-pulse-gentle bg-primary text-on-primary font-label-md px-4 py-2 rounded-lg hover:bg-primary-fixed-variant transition-colors shadow-sm mt-4 w-full sm:w-auto">Book Now</button></div>
+<!-- Service 2 -->
+<div class="service-card rounded-lg p-6 flex flex-col gap-4 reveal reveal-delay-1 active hover:scale-105 transition-transform duration-300">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sports_gymnastics</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Sports Injury</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Specialized rehab protocols for athletes to recover faster, rebuild strength safely, and prevent future recurrences on the field.
+                    </p><ul class="mt-4 space-y-2 font-body-md text-label-md text-on-surface-variant/70 list-none"><li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>Ligament Tear Recovery</li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>Strength &amp; Conditioning</li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>Kinesiology Taping</li></ul>
+<a class="mt-auto text-primary font-body-md text-label-md inline-flex items-center gap-1 hover:underline decoration-primary underline-offset-4" href="#">
+                        Learn more <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<button class="animate-pulse-gentle bg-primary text-on-primary font-label-md px-4 py-2 rounded-lg hover:bg-primary-fixed-variant transition-colors shadow-sm mt-4 w-full sm:w-auto">Book Now</button></div>
+<!-- Service 3 -->
+<div class="service-card rounded-lg p-6 flex flex-col gap-4 reveal reveal-delay-2 active hover:scale-105 transition-transform duration-300">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">accessible</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Post-Op Rehab</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Structured postoperative care to restore mobility, reduce scar tissue formation, and ensure optimal surgical outcomes.
+                    </p><ul class="mt-4 space-y-2 font-body-md text-label-md text-on-surface-variant/70 list-none"><li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>Joint Replacement Recovery</li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>Scar Tissue Management</li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>Progressive Loading Protocols</li></ul>
+<a class="mt-auto text-primary font-body-md text-label-md inline-flex items-center gap-1 hover:underline decoration-primary underline-offset-4" href="#">
+                        Learn more <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<button class="animate-pulse-gentle bg-primary text-on-primary font-label-md px-4 py-2 rounded-lg hover:bg-primary-fixed-variant transition-colors shadow-sm mt-4 w-full sm:w-auto">Book Now</button></div>
+<!-- Service 4 -->
+<div class="service-card rounded-lg p-6 flex flex-col gap-4 reveal reveal-delay-3 active hover:scale-105 transition-transform duration-300">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">child_care</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pediatric Physio</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Gentle, engaging therapies to support children in reaching motor milestones and recovering from physical impairments.
+                    </p><ul class="mt-4 space-y-2 font-body-md text-label-md text-on-surface-variant/70 list-none"><li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>Developmental Milestone Tracking</li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>Neurological Rehabilitation</li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>Sensory Integration Therapy</li></ul>
+<a class="mt-auto text-primary font-body-md text-label-md inline-flex items-center gap-1 hover:underline decoration-primary underline-offset-4" href="#">
+                        Learn more <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<button class="animate-pulse-gentle bg-primary text-on-primary font-label-md px-4 py-2 rounded-lg hover:bg-primary-fixed-variant transition-colors shadow-sm mt-4 w-full sm:w-auto">Book Now</button></div>
+</div>
+</section><section class="px-gutter max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop reveal" id="why-choose-us"><div class="text-center mb-12 flex flex-col items-center gap-4"><h2 class="font-headline-md text-headline-md text-on-surface">Why Choose Us</h2><p class="font-body-md text-body-md text-on-surface-variant max-w-[600px]">We combine clinical expertise with a patient-first approach to ensure your journey to recovery is effective and comfortable.</p></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"><div class="service-card rounded-lg p-6 flex flex-col items-center text-center gap-4 reveal reveal-delay-1"><div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined">medical_services</span></div><h3 class="font-headline-sm text-[20px] font-bold text-on-surface">Expert Therapists</h3><p class="font-body-md text-label-md text-on-surface-variant">Our team consists of highly qualified specialists with years of clinical experience.</p></div><div class="service-card rounded-lg p-6 flex flex-col items-center text-center gap-4 reveal reveal-delay-2"><div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined">precision_manufacturing</span></div><h3 class="font-headline-sm text-[20px] font-bold text-on-surface">Advanced Equipment</h3><p class="font-body-md text-label-md text-on-surface-variant">We utilize state-of-the-art technology to provide the most effective treatments available.</p></div><div class="service-card rounded-lg p-6 flex flex-col items-center text-center gap-4 reveal reveal-delay-3"><div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined">assignment_ind</span></div><h3 class="font-headline-sm text-[20px] font-bold text-on-surface">Personalized Care</h3><p class="font-body-md text-label-md text-on-surface-variant">Every treatment plan is uniquely tailored to your specific goals and lifestyle needs.</p></div><div class="service-card rounded-lg p-6 flex flex-col items-center text-center gap-4 reveal reveal-delay-1"><div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined">calendar_month</span></div><h3 class="font-headline-sm text-[20px] font-bold text-on-surface">Convenient Scheduling</h3><p class="font-body-md text-label-md text-on-surface-variant">Flexible appointment times including early mornings and late evenings to fit your schedule.</p></div></div></section><section class="px-gutter max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop grid grid-cols-1 md:grid-cols-2 gap-12 items-center reveal active" id="about">
+<div class="relative h-[400px] md:h-[500px] rounded-xl overflow-hidden shadow-sm">
+<div class="absolute inset-0 bg-surface-variant"></div>
+<img alt="Professional clinic environment" class="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGTE25TUhBxIeZ-P6AL38PbP5uWVjqgh3oeoaqOB3Na4HzkDIAD8mU0CBIH-uMslzUBMpY8ssMIl6uV0WDWJd1C8JDm3GYPKGbeCgDRF22UWDHKjt8ovRJQtAbUYBMVrdBsMYk8aOdUBBl4vPNox7AImMqUzP9WTfg8l07mv1qSskGOFQ6bfGEVi8EufhE9JKUBFRu-doGxC7cRTE0XFETKqJdHvKLKfQCHtwsEdeaOjMmFJPKUrdP"/>
+</div>
+<div class="flex flex-col gap-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">Our Mission &amp; Vision</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    At Amdavad Physio, we are dedicated to providing world-class rehabilitation services right in the heart of Ahmedabad. Our mission is to empower our patients through evidence-based clinical excellence and compassionate care.
+                </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    We believe in a holistic approach to recovery, focusing not just on treating symptoms but on identifying the root cause of physical limitations to ensure long-term health and mobility for every individual we serve.
+                </p>
+</div>
+</section><section class="px-gutter max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop" id="team">
+<div class="text-center mb-12 flex flex-col items-center gap-4 reveal active">
+<h2 class="font-headline-md text-headline-md text-on-surface">Meet Our Specialists</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[600px]">
+                    Our team of certified professionals brings years of clinical experience and specialized expertise to your recovery journey.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Team Member 1 -->
+<div class="flex flex-col items-center text-center gap-4 reveal reveal-delay-1 active hover:scale-105 hover:shadow-lg transition-all duration-300 cursor-pointer animate-pulse-gentle">
+<div class="w-48 h-48 rounded-full overflow-hidden border-4 border-primary/10 shadow-sm">
+<img alt="Dr. Rajesh Mehta" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGTE25TUhBxIeZ-P6AL38PbP5uWVjqgh3oeoaqOB3Na4HzkDIAD8mU0CBIH-uMslzUBMpY8ssMIl6uV0WDWJd1C8JDm3GYPKGbeCgDRF22UWDHKjt8ovRJQtAbUYBMVrdBsMYk8aOdUBBl4vPNox7AImMqUzP9WTfg8l07mv1qSskGOFQ6bfGEVi8EufhE9JKUBFRu-doGxC7cRTE0XFETKqJdHvKLKfQCHtwsEdeaOjMmFJPKUrdP"/>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Dr. Rajesh Mehta</h3>
+<p class="text-primary font-label-md">Senior Physiotherapist</p>
+</div>
+</div>
+<!-- Team Member 2 -->
+<div class="flex flex-col items-center text-center gap-4 reveal reveal-delay-2 active hover:scale-105 hover:shadow-lg transition-all duration-300 cursor-pointer animate-pulse-gentle">
+<div class="w-48 h-48 rounded-full overflow-hidden border-4 border-primary/10 shadow-sm">
+<img alt="Dr. Priya Shah" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGTE25TUhBxIeZ-P6AL38PbP5uWVjqgh3oeoaqOB3Na4HzkDIAD8mU0CBIH-uMslzUBMpY8ssMIl6uV0WDWJd1C8JDm3GYPKGbeCgDRF22UWDHKjt8ovRJQtAbUYBMVrdBsMYk8aOdUBBl4vPNox7AImMqUzP9WTfg8l07mv1qSskGOFQ6bfGEVi8EufhE9JKUBFRu-doGxC7cRTE0XFETKqJdHvKLKfQCHtwsEdeaOjMmFJPKUrdP"/>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Dr. Priya Shah</h3>
+<p class="text-primary font-label-md">Sports Rehab Specialist</p>
+</div>
+</div>
+<!-- Team Member 3 -->
+<div class="flex flex-col items-center text-center gap-4 reveal reveal-delay-3 active hover:scale-105 hover:shadow-lg transition-all duration-300 cursor-pointer animate-pulse-gentle">
+<div class="w-48 h-48 rounded-full overflow-hidden border-4 border-primary/10 shadow-sm">
+<img alt="Dr. Amit Patel" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGTE25TUhBxIeZ-P6AL38PbP5uWVjqgh3oeoaqOB3Na4HzkDIAD8mU0CBIH-uMslzUBMpY8ssMIl6uV0WDWJd1C8JDm3GYPKGbeCgDRF22UWDHKjt8ovRJQtAbUYBMVrdBsMYk8aOdUBBl4vPNox7AImMqUzP9WTfg8l07mv1qSskGOFQ6bfGEVi8EufhE9JKUBFRu-doGxC7cRTE0XFETKqJdHvKLKfQCHtwsEdeaOjMmFJPKUrdP"/>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Dr. Amit Patel</h3>
+<p class="text-primary font-label-md">Pediatric Specialist</p>
+</div>
+</div>
+</div>
+</section><section class="px-gutter max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop bg-surface-container-low rounded-xl mb-12 reveal active" id="testimonials">
+<div class="text-center mb-12 flex flex-col items-center gap-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Patient Success Stories</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[600px]">
+                    Hear from our patients who have regained their mobility and returned to their active lifestyles.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="service-card rounded-lg p-8 flex flex-col gap-4 reveal reveal-delay-1 active">
+<div class="flex text-secondary mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic">
+                        "The personalized care I received for my back pain was exceptional. Within weeks, I was back to my morning walks at Law Garden."
+                    </p>
+<div class="mt-auto">
+<p class="font-label-md font-bold text-on-surface">Anjali S.</p>
+<p class="text-caption text-on-surface-variant">Navrangpura Resident</p>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="service-card rounded-lg p-8 flex flex-col gap-4 reveal reveal-delay-2 active">
+<div class="flex text-secondary mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic">
+                        "Dr. Priya's sports rehab program helped me recover from a knee injury faster than expected. Highly recommend for any athlete in Ahmedabad."
+                    </p>
+<div class="mt-auto">
+<p class="font-label-md font-bold text-on-surface">Rahul P.</p>
+<p class="text-caption text-on-surface-variant">State-level Cricketer</p>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="service-card rounded-lg p-8 flex flex-col gap-4 reveal reveal-delay-3 active">
+<div class="flex text-secondary mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic">
+                        "The pediatric team is wonderful. They made my daughter's therapy sessions feel like playtime while achieving great results."
+                    </p>
+<div class="mt-auto">
+<p class="font-label-md font-bold text-on-surface">Meera K.</p>
+<p class="text-caption text-on-surface-variant">Parent</p>
+</div>
+</div>
+</div>
+</section><section class="px-gutter max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop reveal active" id="faq">
+<div class="text-center mb-12 flex flex-col items-center gap-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Frequently Asked Questions</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[600px]">
+            Find answers to common questions about our physiotherapy treatments and clinic policies.
+        </p>
+</div>
+<div class="max-w-[800px] mx-auto flex flex-col gap-4">
+<!-- FAQ Item 1 -->
+<div class="service-card rounded-lg p-6"><details class="group"><summary class="flex justify-between items-center font-headline-sm text-[18px] text-on-surface cursor-pointer list-none">What conditions do you treat?<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span></summary><p class="mt-4 font-body-md text-on-surface-variant">We specialize in a wide range of conditions including back and neck pain, sports injuries, post-operative rehabilitation, arthritis, and neurological conditions like stroke recovery.</p></details></div>
+<!-- FAQ Item 2 -->
+<div class="service-card rounded-lg p-6"><details class="group"><summary class="flex justify-between items-center font-headline-sm text-[18px] text-on-surface cursor-pointer list-none">Do I need a doctor's referral?<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span></summary><p class="mt-4 font-body-md text-on-surface-variant">No, you can book an appointment directly with us. However, some insurance providers may require a referral for reimbursement, so it's best to check with your provider.</p></details></div>
+<!-- FAQ Item 3 -->
+<div class="service-card rounded-lg p-6"><details class="group"><summary class="flex justify-between items-center font-headline-sm text-[18px] text-on-surface cursor-pointer list-none">How long is each session?<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span></summary><p class="mt-4 font-body-md text-on-surface-variant">Initial assessments typically last 60 minutes, while follow-up treatment sessions are generally 45 to 60 minutes depending on your specific needs.</p></details></div>
+<!-- FAQ Item 4 -->
+<div class="service-card rounded-lg p-6"><details class="group"><summary class="flex justify-between items-center font-headline-sm text-[18px] text-on-surface cursor-pointer list-none">Is physiotherapy covered by insurance?<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span></summary><p class="mt-4 font-body-md text-on-surface-variant">Yes, we accept most major health insurance plans. We recommend contacting your insurance provider or our clinic staff to verify your specific coverage.</p></details></div>
+<!-- FAQ Item 5 -->
+<div class="service-card rounded-lg p-6"><details class="group"><summary class="flex justify-between items-center font-headline-sm text-[18px] text-on-surface cursor-pointer list-none">What should I wear to my appointment?<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span></summary><p class="mt-4 font-body-md text-on-surface-variant">Please wear comfortable, loose-fitting clothing that allows easy access to the area being treated. For lower limb injuries, shorts are ideal.</p></details></div>
+</div>
+</section><section class="px-gutter max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop reveal active" id="contact">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="flex flex-col gap-8">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Get in Touch</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Have questions or ready to start your recovery? Reach out to us today.
+                        </p>
+</div>
+<div class="flex flex-col gap-6">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<div>
+<p class="font-label-md font-bold text-on-surface">Our Clinic</p>
+<p class="text-body-md text-on-surface-variant">102, Medical Plaza, Opp. Vastrapur Lake, Ahmedabad, Gujarat 380015</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<div>
+<p class="font-label-md font-bold text-on-surface">Opening Hours</p>
+<p class="text-body-md text-on-surface-variant">Mon - Sat: 8:00 AM - 8:00 PM<br/>Sun: Closed</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">call</span>
+<div>
+<p class="font-label-md font-bold text-on-surface">Phone</p>
+<p class="text-body-md text-on-surface-variant">+91 79 1234 5678</p>
+</div>
+</div>
+</div>
+<div class="h-48 bg-surface-variant rounded-lg overflow-hidden relative">
+<div class="absolute inset-0 flex items-center justify-center text-on-surface-variant/50 font-body-md">
+                            Map Placeholder (Vastrapur Area)
+                        </div>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl">
+<form class="flex flex-col gap-4">
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-bold text-on-surface" for="name">Full Name</label>
+<input class="w-full p-3 rounded-DEFAULT border-primary/10 bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" id="name" placeholder="Enter your name" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-bold text-on-surface" for="email">Email Address</label>
+<input class="w-full p-3 rounded-DEFAULT border-primary/10 bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" id="email" placeholder="Enter your email" type="email"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-bold text-on-surface" for="message">Message</label>
+<textarea class="w-full p-3 rounded-DEFAULT border-primary/10 bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all h-32" id="message" placeholder="How can we help you?"></textarea>
+</div>
+<button class="bg-primary text-on-primary font-body-md text-label-md px-8 py-3 rounded-DEFAULT min-h-[48px] hover:bg-primary-fixed-variant transition-colors shadow-sm mt-2" type="submit">
+                            Send Message
+                        </button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="bg-on-background dark:bg-surface-container-lowest w-full py-12 flat no shadows">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-container-max mx-auto gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="font-headline-sm text-headline-sm text-secondary-fixed dark:text-primary transition-all duration-200">
+                    Amdavad Physio
+                </span>
+<p class="font-body-md text-caption text-surface-container-lowest dark:text-on-background max-w-[300px] text-center md:text-left">
+                    Providing premier physiotherapy and rehabilitation services to the Ahmedabad community.
+                </p>
+</div>
+<div class="flex flex-wrap justify-center md:justify-end gap-x-8 gap-y-4 font-body-md text-caption">
+<a class="text-surface-variant/70 hover:text-white transition-colors hover:underline decoration-secondary-fixed underline-offset-4 transition-all duration-200" href="#">Privacy Policy</a>
+<a class="text-surface-variant/70 hover:text-white transition-colors hover:underline decoration-secondary-fixed underline-offset-4 transition-all duration-200" href="#">Terms of Service</a>
+<a class="text-surface-variant/70 hover:text-white transition-colors hover:underline decoration-secondary-fixed underline-offset-4 transition-all duration-200" href="#">Patient Portal</a>
+<a class="text-surface-variant/70 hover:text-white transition-colors hover:underline decoration-secondary-fixed underline-offset-4 transition-all duration-200" href="#">Careers</a>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-surface-variant/10 max-w-container-max mx-auto px-gutter text-center font-body-md text-caption text-surface-variant/50">
+            © 2024 Amdavad Physiotherapy &amp; Rehabilitation. All rights reserved.
+        </div>
+</footer>
+<script src="script.js"></script>
+
+</body></html>
